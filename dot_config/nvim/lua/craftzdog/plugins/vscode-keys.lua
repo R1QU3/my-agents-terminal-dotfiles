@@ -73,6 +73,25 @@ end, { desc = "Paleta de comandos (Ctrl+Shift+P)" })
 -- Ctrl+Shift+E  -> focar/abrir a arvore lateral (igual VS Code)
 map("n", "<C-S-e>", toggle_tree, { desc = "Explorer (Ctrl+Shift+E)" })
 
+-- Ctrl+Shift+G  -> painel de alteracoes (source control): arquivos modificados
+-- na arvore de trabalho (o que o agente/voce mexeu), com preview do diff.
+local function toggle_changes()
+	local snacks = require("snacks")
+	local open = snacks.picker.get({ source = "git_status" })
+	if open and #open > 0 then
+		open[1]:close()
+	else
+		snacks.picker.git_status()
+	end
+end
+vim.api.nvim_create_user_command("Changes", toggle_changes, { desc = "Arquivos modificados (git status)" })
+map("n", "<C-S-g>", toggle_changes, { desc = "Alteracoes / source control (Ctrl+Shift+G)" })
+
+-- :Keymaps  -> lista completa e pesquisavel de TODOS os atalhos (snacks)
+vim.api.nvim_create_user_command("Keymaps", function()
+	require("snacks").picker.keymaps()
+end, { desc = "Listar todos os atalhos (pesquisavel)" })
+
 -- Ctrl+Z  -> desfazer (undo). Substitui o "suspender o nvim".
 map("n", "<C-z>", "u", { desc = "Desfazer (undo)" })
 map("i", "<C-z>", "<C-o>u", { desc = "Desfazer (undo)" })
