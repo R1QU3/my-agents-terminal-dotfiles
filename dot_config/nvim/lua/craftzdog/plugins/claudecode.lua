@@ -22,3 +22,8 @@ keymap.set({ "n", "v" }, "<leader>as", "<cmd>ClaudeCodeSend<cr>", { desc = "Clau
 -- Diffs propostos pelo Claude: aceitar / rejeitar
 keymap.set("n", "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", { desc = "Claude: aceitar diff" })
 keymap.set("n", "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", { desc = "Claude: rejeitar diff" })
+
+-- Navegacao de janela a partir do terminal: Ctrl-w sai do modo terminal e
+-- vira o prefixo de janela do nvim, entao Ctrl-w h/j/k/l pula pro editor sem
+-- precisar de Ctrl-\ Ctrl-n antes.
+keymap.set("t", "<C-w>", [[<C-\><C-n><C-w>]], { desc = "Prefixo de janela a partir do terminal" })
