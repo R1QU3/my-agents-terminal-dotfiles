@@ -27,3 +27,14 @@ keymap.set("n", "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", { desc = "Claude: r
 -- vira o prefixo de janela do nvim, entao Ctrl-w h/j/k/l pula pro editor sem
 -- precisar de Ctrl-\ Ctrl-n antes.
 keymap.set("t", "<C-w>", [[<C-\><C-n><C-w>]], { desc = "Prefixo de janela a partir do terminal" })
+
+-- Ctrl+; alterna o foco entre editor e Claude (uma tecla, nos dois sentidos).
+-- No editor: pula pro Claude e ja entra digitando.
+keymap.set("n", "<C-;>", function()
+	vim.cmd("wincmd p")
+	if vim.bo.buftype == "terminal" then
+		vim.cmd("startinsert")
+	end
+end, { desc = "Alternar foco editor <-> Claude" })
+-- No terminal do Claude: sai do modo terminal e volta pro editor (normal mode).
+keymap.set("t", "<C-;>", [[<C-\><C-n><C-w>p]], { desc = "Alternar foco editor <-> Claude" })
