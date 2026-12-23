@@ -1,0 +1,24 @@
+-- Claude Code integration (coder/claudecode.nvim)
+-- Sobe um servidor WebSocket local; o CLI do Claude conecta via lockfile em
+-- ~/.claude/ide/ usando o mesmo protocolo da extensao oficial do VS Code.
+require("claudecode").setup({
+	-- Abre o Claude dentro do nvim (painel), via snacks, que voce ja tem.
+	terminal = {
+		provider = "snacks",
+		split_side = "right",
+		split_width_percentage = 0.35,
+	},
+})
+
+local keymap = vim.keymap
+
+-- <leader>a* : cluster do Claude Code (AI)
+keymap.set("n", "<leader>ac", "<cmd>ClaudeCode<cr>", { desc = "Claude: toggle" })
+keymap.set("n", "<leader>af", "<cmd>ClaudeCodeFocus<cr>", { desc = "Claude: focar terminal" })
+keymap.set("n", "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", { desc = "Claude: adicionar buffer ao contexto" })
+keymap.set("n", "<leader>am", "<cmd>ClaudeCodeSelectModel<cr>", { desc = "Claude: escolher modelo" })
+keymap.set({ "n", "v" }, "<leader>as", "<cmd>ClaudeCodeSend<cr>", { desc = "Claude: enviar selecao/linha" })
+
+-- Diffs propostos pelo Claude: aceitar / rejeitar
+keymap.set("n", "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", { desc = "Claude: aceitar diff" })
+keymap.set("n", "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", { desc = "Claude: rejeitar diff" })

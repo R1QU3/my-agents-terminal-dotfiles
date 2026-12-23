@@ -30,6 +30,7 @@ vim.pack.add({
 	-- Util
 	{ src = gh("stevearc/oil.nvim") },
 	{ src = gh("zbirenbaum/copilot.lua") },
+	{ src = gh("coder/claudecode.nvim") },
 })
 
 if #vim.api.nvim_get_runtime_file("lua/craftzdog/plugins/local.lua", false) > 0 then
@@ -42,3 +43,4 @@ require("craftzdog.plugins.editor")
 require("craftzdog.plugins.lsp")
 require("craftzdog.plugins.util")
 require("craftzdog.plugins.keymaps")
+require("craftzdog.plugins.claudecode")
