@@ -68,3 +68,23 @@ map("x", "<C-z>", "<Esc>u", { desc = "Desfazer (undo)" })
 map("n", "<C-S-z>", "<C-r>", { desc = "Refazer (redo)" })
 map("i", "<C-S-z>", "<C-o><C-r>", { desc = "Refazer (redo)" })
 map("x", "<C-S-z>", "<Esc><C-r>", { desc = "Refazer (redo)" })
+
+----------------------------------------------------------------------
+-- Mouse: os dois modos. Liga por padrao (clique/scroll disponiveis) e
+-- da um toggle pra alternar com o modo keyboard-only quando quiser treinar.
+-- (Sobrepoe o `mouse = ""` do craftzdog em config/options.lua.)
+----------------------------------------------------------------------
+vim.opt.mouse = "a"
+
+local function toggle_mouse()
+	if vim.o.mouse == "" then
+		vim.o.mouse = "a"
+		vim.notify("Mouse ON (clique e scroll)", vim.log.levels.INFO, { title = "Mouse" })
+	else
+		vim.o.mouse = ""
+		vim.notify("Mouse OFF (keyboard-only)", vim.log.levels.INFO, { title = "Mouse" })
+	end
+end
+
+vim.api.nvim_create_user_command("MouseToggle", toggle_mouse, { desc = "Alternar mouse on/off" })
+map("n", "<leader>m", toggle_mouse, { desc = "Toggle mouse (on/off)" })
