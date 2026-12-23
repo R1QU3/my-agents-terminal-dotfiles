@@ -6,14 +6,28 @@
 local map = vim.keymap.set
 
 -- Abre/fecha a arvore lateral (igual Ctrl+B do VS Code).
+-- Prende o explorer na pasta onde o nvim foi aberto (cwd): nao sobe alem dela.
 local function toggle_tree()
 	local snacks = require("snacks")
 	local open = snacks.picker.get({ source = "explorer" })
 	if open and #open > 0 then
 		open[1]:close()
-	else
-		snacks.picker.explorer()
+		return
 	end
+
+	local root = vim.fs.normalize(vim.fn.getcwd())
+	snacks.picker.explorer({
+		cwd = root,
+		actions = {
+			-- Backspace (subir de pasta): nao deixa passar do root do projeto.
+			explorer_up = function(picker)
+				if vim.fs.normalize(picker:cwd()) == root then
+					return
+				end
+				picker:set_cwd(vim.fs.dirname(picker:cwd()))
+			end,
+		},
+	})
 end
 
 ----------------------------------------------------------------------
