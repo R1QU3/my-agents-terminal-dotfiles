@@ -58,3 +58,13 @@ end, { desc = "Paleta de comandos (Ctrl+Shift+P)" })
 
 -- Ctrl+Shift+E  -> focar/abrir a arvore lateral (igual VS Code)
 map("n", "<C-S-e>", toggle_tree, { desc = "Explorer (Ctrl+Shift+E)" })
+
+-- Ctrl+Z  -> desfazer (undo). Substitui o "suspender o nvim".
+map("n", "<C-z>", "u", { desc = "Desfazer (undo)" })
+map("i", "<C-z>", "<C-o>u", { desc = "Desfazer (undo)" })
+map("x", "<C-z>", "<Esc>u", { desc = "Desfazer (undo)" })
+
+-- Ctrl+Shift+Z  -> refazer (redo)
+map("n", "<C-S-z>", "<C-r>", { desc = "Refazer (redo)" })
+map("i", "<C-S-z>", "<C-o><C-r>", { desc = "Refazer (redo)" })
+map("x", "<C-S-z>", "<Esc><C-r>", { desc = "Refazer (redo)" })
