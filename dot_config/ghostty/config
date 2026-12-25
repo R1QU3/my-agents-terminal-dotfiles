@@ -1,26 +1,63 @@
-theme = "Solarized Dark - Vivid"
+# Ghostty: minimalista, focado em Claude Code
+# Recarregar: Cmd+Shift+,   |   Ver temas: ghostty +list-themes
 
-desktop-notifications = true
+# Tema
+theme = Vesper
+# Ajustes: cursor pêssego e seleção discreta com contraste alto
+cursor-color = #ffc799
+cursor-text = #101010
+selection-background = #343434
+selection-foreground = #ffffff
 
+# Fundo translúcido
 background-opacity = 0.8
 background-blur-radius = 20
 
+# Tipografia: a primeira fonte instalada vale, a seguinte cobre o que faltar
+# (JetBrains Mono já vem embutida no Ghostty)
 font-family = "PlemolJP Console NF"
+font-family = JetBrains Mono
+font-size = 14
+font-feature = -calt
+adjust-cell-height = 20%
 
-cursor-style = block
-cursor-style-blink = true
+# Janela
+macos-titlebar-style = transparent
+window-padding-x = 20
+window-padding-y = 16
+window-padding-balance = true
+window-width = 120
+window-height = 36
 
-#keybind = global:cmd+ctrl+shift+j=toggle_visibility
+# Cursor
+cursor-style = bar
+cursor-style-blink = false
 
+# Splits: painel sem foco levemente apagado
+unfocused-split-opacity = 0.85
+
+# Teclado: Option esquerdo = Alt, Option direito = acentos e símbolos
 macos-option-as-alt = left
 keybind = alt+left=unbind
 keybind = alt+right=unbind
 
-window-padding-x = 8
-window-padding-y = 8
-
+# Notificações
+desktop-notifications = true
 bell-features = no-system
+notify-on-command-finish = unfocused
+notify-on-command-finish-after = 30s
 
+# Conforto
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+
+# SSH: leva o terminfo do Ghostty pro servidor remoto
 shell-integration-features = ssh-env,ssh-terminfo
 
+# Terminal suspenso: Ctrl+' em qualquer app (exige permissão de Acessibilidade)
+keybind = global:ctrl+quote=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-size = 45%
+
+# Visual para vídeos
 # config-file = config_vlog
