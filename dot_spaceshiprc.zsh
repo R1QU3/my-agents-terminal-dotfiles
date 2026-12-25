@@ -1,0 +1,18 @@
+# Prompt minimalista: pasta, branch e estado do git
+# (user e host só aparecem em SSH ou como root)
+SPACESHIP_PROMPT_ORDER=(user dir host git exec_time async line_sep jobs exit_code char)
+
+SPACESHIP_DIR_PREFIX=""
+SPACESHIP_DIR_COLOR="11"
+
+SPACESHIP_GIT_PREFIX=""
+SPACESHIP_GIT_SYMBOL=""
+SPACESHIP_GIT_BRANCH_PREFIX=""
+SPACESHIP_GIT_BRANCH_COLOR="8"
+SPACESHIP_GIT_STATUS_PREFIX=" "
+SPACESHIP_GIT_STATUS_SUFFIX=""
+
+SPACESHIP_EXEC_TIME_PREFIX=""
+SPACESHIP_EXEC_TIME_COLOR="8"
+
+SPACESHIP_CHAR_SYMBOL="❯ "
