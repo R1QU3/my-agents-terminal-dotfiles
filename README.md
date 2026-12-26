@@ -1,3 +1,61 @@
+# Restaurar meu terminal
+
+Recupera o estilo do terminal num Mac novo (Apple Silicon): Ghostty, prompt do zsh e statusline do Claude Code. Copia só esses arquivos. Aplicar o repo inteiro com chezmoi também instala os programas e as configs do autor original.
+
+1. Instale o [Homebrew](https://brew.sh/), o Ghostty e a fonte:
+
+   ```sh
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> ~/.zprofile
+   eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+   brew install --cask ghostty font-plemol-jp-nf
+   ```
+
+2. Clone o repo:
+
+   ```sh
+   git clone https://github.com/R1QU3/my-agents-terminal-dotfiles.git ~/my-agents-terminal-dotfiles
+   cd ~/my-agents-terminal-dotfiles
+   ```
+
+3. Instale o Oh My Zsh, os plugins e o tema Spaceship:
+
+   ```sh
+   sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+   Z=~/.oh-my-zsh/custom
+   git clone https://github.com/zsh-users/zsh-autosuggestions $Z/plugins/zsh-autosuggestions
+   git clone https://github.com/zsh-users/zsh-syntax-highlighting $Z/plugins/zsh-syntax-highlighting
+   git clone --depth=1 https://github.com/spaceship-prompt/spaceship-prompt $Z/themes/spaceship-prompt
+   ln -s $Z/themes/spaceship-prompt/spaceship.zsh-theme $Z/themes/spaceship.zsh-theme
+   ```
+
+4. Copie as configs (sobrescreve as que já existirem):
+
+   ```sh
+   mkdir -p ~/.config ~/.claude
+   cp -R dot_config/ghostty ~/.config/
+   cp dot_zshrc ~/.zshrc
+   cp dot_spaceshiprc.zsh ~/.spaceshiprc.zsh
+   cp dot_claude/executable_statusline.sh ~/.claude/statusline.sh
+   chmod +x ~/.claude/statusline.sh
+   ```
+
+5. Ligue a statusline em `~/.claude/settings.json`:
+
+   ```json
+   {
+     "statusLine": { "type": "command", "command": "~/.claude/statusline.sh" }
+   }
+   ```
+
+6. Abra o Ghostty e libere-o em Ajustes do Sistema > Privacidade e Segurança > Acessibilidade, para o terminal suspenso (`Ctrl+'`) funcionar em qualquer app.
+
+O `.zshrc` também carrega ferramentas que não são instaladas aqui (nvm, Bun, Android SDK e outras). Sem elas, o terminal pode mostrar um aviso ao abrir, mas o visual funciona.
+
+Os arquivos do repo são cópias: ao mudar uma config na máquina, copie para cá também.
+
+---
+
 ![nvim screenshot](./images/screenshot-neovim.png)
 
 # Takuya's dotfiles
